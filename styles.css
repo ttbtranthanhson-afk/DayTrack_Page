@@ -85,6 +85,7 @@ body {
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--white); }
 .brand__icon { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
 .brand__name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.04em; }
+.topbar .brand__name span { color: var(--mint); }
 .brand__live {
   display: inline-flex; align-items: center; gap: 6px;
   margin-left: 10px; padding: 5px 10px;
@@ -177,24 +178,31 @@ h1, h2, h3 { margin: 0; }
   min-height: 88vh;
 }
 .hero__copy { position: relative; z-index: 2; }
-.hero__logo {
-  display: block;
-  width: 190px;
-  max-width: 55%;
-  margin-bottom: 26px;
-  border-radius: 6px;
-}
 .hero h1 {
-  font-size: clamp(3.1rem, 6.4vw, 6.2rem);
-  line-height: 0.96;
-  letter-spacing: -0.062em;
+  font-size: clamp(1.95rem, 4.6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
   font-weight: 800;
   color: var(--mint);
 }
 .h-line { display: block; }
-.h-line--ghost { color: rgba(245, 166, 35, 0.3); }
-@supports (-webkit-text-stroke: 1px #fff) {
-  .h-line--ghost { color: transparent; -webkit-text-stroke: 1.5px var(--orange); }
+.h-line--white { color: var(--white); }
+.h-line--conquer { color: var(--mint); white-space: nowrap; }
+.h-line--target { white-space: nowrap; }
+.h-target {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding: 0 0.18em;
+  color: var(--navy);
+}
+.h-target::before {
+  content: '';
+  position: absolute;
+  inset: 12% -13% -8% -19%;
+  background: var(--orange);
+  transform: rotate(-2.5deg) skewX(-5deg);
+  z-index: -1;
 }
 .lede {
   margin: 34px 0 0;
@@ -581,7 +589,7 @@ h1, h2, h3 { margin: 0; }
   .nav { gap: 14px; }
   .nav a:not(.nav__cta) { display: none; }
   .hero { padding: 30px 24px 70px; min-height: 0; }
-  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.8rem); }
+  .hero h1 { font-size: clamp(1.75rem, 8vw, 2.9rem); }
   .lede { font-size: 0.96rem; }
   .actions .btn { flex: 1 1 170px; min-width: 0; padding: 15px 18px; }
   .stage { max-width: 400px; }
