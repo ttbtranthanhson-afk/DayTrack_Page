@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DayTrack — nền tảng mục tiêu cá nhân dùng AI để xếp lịch, phân bổ thời gian và tự chèn nghỉ ngơi. Bắt đầu từ Quảng Ninh.">
+  <title>DayTrack — AI dựng lịch trình của bạn</title>
+  <link rel="icon" href="DayTrack_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="frame" aria-hidden="true">
+    <span class="frame__corner frame__corner--tl"></span>
+    <span class="frame__corner frame__corner--tr"></span>
+    <span class="frame__corner frame__corner--bl"></span>
+    <span class="frame__corner frame__corner--br"></span>
+    <span class="frame__tag frame__tag--top">DAYTRACK OS / MISSION CONTROL</span>
+    <span class="frame__tag frame__tag--bottom">SYSTEM ONLINE · QN · UTC+7</span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="DayTrack — Trang chủ">
+      <img src="DayTrack_icon.png" alt="" class="brand__icon">
+      <span class="brand__name">DayTrack</span>
+      <span class="brand__live"><i></i> AI ACTIVE</span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#flow">Cách hoạt động</a>
+      <a href="#origin">Về DayTrack</a>
+      <a class="nav__cta" href="#start">Bắt đầu</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <img class="hero__logo" src="DayTrack_logo_nen_toi.png" alt="Logo DayTrack">
+        <p class="kicker"><span>//</span> HỆ THỐNG ĐÃ SẴN SÀNG</p>
+        <h1 id="hero-title">
+          <span class="h-line">ĐẶT MỤC TIÊU.</span>
+          <span class="h-line h-line--ghost">AI DỰNG LỊCH</span>
+          <span class="h-line">TRÌNH CỦA BẠN.</span>
+        </h1>
+        <p class="lede">
+          DayTrack dùng trí tuệ nhân tạo để sắp lịch, phân bổ thời gian học tập và làm việc,
+          rồi chèn sẵn những khoảng nghỉ đúng lúc — để bạn tiến về phía trước mà không chạy
+          trong chế độ quá tải.
+        </p>
+        <div class="actions" id="start">
+          <a class="btn btn--primary" href="#" aria-label="Truy cập phiên bản web của DayTrack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+            Truy cập web
+          </a>
+          <a class="btn btn--secondary" href="#" aria-label="Tải ứng dụng DayTrack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Tải app
+          </a>
+        </div>
+        <p class="hero__meta">HỌC SINH <b>·</b> SINH VIÊN <b>·</b> NGƯỜI ĐI LÀM <b>—</b> QUẢNG NINH</p>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="stage__halo"></div>
+        <svg class="constellation" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+          <g stroke="rgba(79,211,182,.22)" stroke-width="1" fill="none">
+            <path d="M70 180 L170 110 L300 80 L430 130 L540 250 L500 420 L350 520 L180 480 L70 180"/>
+            <path d="M170 110 L180 480 M300 80 L350 520 M430 130 L500 420"/>
+          </g>
+          <g fill="#4FD3B6">
+            <circle cx="70" cy="180" r="3"/><circle cx="170" cy="110" r="4"/>
+            <circle cx="300" cy="80" r="3"/><circle cx="430" cy="130" r="4"/>
+            <circle cx="540" cy="250" r="3"/><circle cx="500" cy="420" r="4"/>
+            <circle cx="350" cy="520" r="3"/><circle cx="180" cy="480" r="4"/>
+          </g>
+        </svg>
+        <div class="ring ring--a"></div>
+        <div class="ring ring--b"></div>
+        <div class="ring ring--c"></div>
+        <div class="reticle">
+          <span class="reticle__corner reticle__corner--tl"></span>
+          <span class="reticle__corner reticle__corner--tr"></span>
+          <span class="reticle__corner reticle__corner--bl"></span>
+          <span class="reticle__corner reticle__corner--br"></span>
+          <span class="reticle__scan"></span>
+          <img class="robot" src="Robot kawaii vũ trụ lấp lánh.png" alt="">
+        </div>
+        <div class="telemetry telemetry--a">FOCUS <b>92%</b></div>
+        <div class="telemetry telemetry--b">BREAK IN <b>25:00</b></div>
+        <div class="telemetry telemetry--c">SYNC <b>OK</b></div>
+        <div class="crosshair crosshair--x"></div>
+        <div class="crosshair crosshair--y"></div>
+      </div>
+    </section>
+
+    <section class="flow" id="flow" aria-labelledby="flow-title">
+      <div class="section-head">
+        <p class="kicker"><span>//</span> MỘT NGÀY TRONG DAYTRACK</p>
+        <h2 id="flow-title">Mọi thứ đúng giờ.<br><em>Kể cả lúc nghỉ.</em></h2>
+      </div>
+
+      <div class="gantt">
+        <div class="gantt__ruler" aria-hidden="true">
+          <span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span>
+        </div>
+        <div class="gantt__track">
+          <div class="bar bar--work" style="--from:0%; --w:33.3%">
+            <span class="bar__label">HỌC TẬP</span><span class="bar__sub">Toán · Ôn thi</span>
+          </div>
+          <div class="bar bar--break" style="--from:33.3%; --w:8.4%">
+            <span class="bar__label">NGHỈ</span><span class="bar__sub">15'</span>
+          </div>
+          <div class="bar bar--work" style="--from:41.7%; --w:37.5%">
+            <span class="bar__label">LÀM VIỆC</span><span class="bar__sub">Dự án · Deadline</span>
+          </div>
+          <div class="bar bar--break" style="--from:79.2%; --w:8.3%">
+            <span class="bar__label">NGHỈ</span><span class="bar__sub">20'</span>
+          </div>
+          <div class="bar bar--work bar--last" style="--from:87.5%; --w:12.5%">
+            <span class="bar__label">TỔNG KẾT</span>
+          </div>
+        </div>
+        <div class="gantt__axis" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="tiles">
+        <article class="tile">
+          <span class="tile__num">01</span>
+          <h3>AI xếp lịch</h3>
+          <p>Cứ nói mục tiêu, hệ thống dựng khung giờ phù hợp với thời gian bạn thực sự có.</p>
+        </article>
+        <article class="tile">
+          <span class="tile__num">02</span>
+          <h3>Phân bổ thời gian</h3>
+          <p>Học tập và làm việc được chia theo độ ưu tiên, không còn dồn việc vào phút chót.</p>
+        </article>
+        <article class="tile">
+          <span class="tile__num">03</span>
+          <h3>Tự chèn nghỉ ngơi</h3>
+          <p>Khoảng hồi sức xuất hiện giữa các khối công việc trước khi bạn kiệt sức.</p>
+        </article>
+        <article class="tile">
+          <span class="tile__num">04</span>
+          <h3>Giữ nhịp mỗi ngày</h3>
+          <p>Theo dõi tiến độ và nhắc đúng lúc, để mục tiêu không bị bỏ quên giữa tuần.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="impact" aria-label="Thông điệp DayTrack">
+      <div class="impact__inner">
+        <p class="impact__kicker">// MỤC TIÊU → LỊCH TRÌNH → KẾT QUẢ</p>
+        <p class="impact__line">Đừng chỉ lên kế hoạch.<br><strong>Hãy để AI đưa bạn vào nhịp.</strong></p>
+        <span class="impact__mark">DAYTACK / AI SCHEDULING</span>
+      </div>
+    </section>
+
+    <section class="origin" id="origin" aria-labelledby="origin-title">
+      <span class="origin__ghost" aria-hidden="true">QUẢNG NINH</span>
+      <div class="origin__inner">
+        <p class="kicker"><span>//</span> ĐIỂM BẮT ĐẦU</p>
+        <h2 id="origin-title">Bắt đầu từ nơi<br>chúng tôi thuộc về.</h2>
+        <p class="origin__desc">
+          DayTrack là nền tảng hỗ trợ xây dựng và duy trì mục tiêu cá nhân bằng công nghệ số và AI.
+          Chúng tôi ra mắt trước tiên tại Quảng Ninh — nơi học sinh, sinh viên và người đi làm
+          đang cần một người bạn đồng hành giúp quản lý thời gian nhẹ nhàng hơn.
+        </p>
+        <div class="manifest" aria-label="Đối tượng DayTrack hướng tới">
+          <div class="manifest__row"><b>01</b><span>HỌC SINH</span><em>Luyện bài · Ôn thi · Giữ nhịp</em></div>
+          <div class="manifest__row"><b>02</b><span>SINH VIÊN</span><em>Tín chỉ · Deadline · Dự án</em></div>
+          <div class="manifest__row"><b>03</b><span>NGƯỜI ĐI LÀM</span><em>Công việc · Phát triển bản thân</em></div>
+        </div>
+        <img class="origin__logo" src="DayTrack_logo_nen_toi.png" alt="Logo DayTrack">
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="final__inner">
+        <div class="final__tile">
+          <img src="DayTrack_icon.png" alt="Biểu tượng DayTrack">
+          <span>TẢI APP</span>
+        </div>
+        <div class="final__copy">
+          <p class="final__kicker">// SẴN SÀNG CHẠY LỊCH MỚI</p>
+          <h2 id="final-title">Lịch của bạn đang chờ được dựng.</h2>
+          <p class="final__sub">Chọn cách bạn muốn bắt đầu với DayTrack.</p>
+        </div>
+        <div class="actions actions--final">
+          <a class="btn btn--primary" href="#" aria-label="Truy cập phiên bản web của DayTrack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+            Truy cập web
+          </a>
+          <a class="btn btn--secondary" href="#" aria-label="Tải ứng dụng DayTrack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Tải app
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#top">
+      <img src="DayTrack_icon.png" alt="" class="brand__icon">
+      <span class="brand__name">DayTrack</span>
+    </a>
+    <p>Mục tiêu rõ ràng. Lịch trình tự dựng.</p>
+    <p class="footer__meta">© 2026 DayTrack · MADE FOR QUẢNG NINH</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
