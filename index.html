@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="DayTrack — nền tảng mục tiêu cá nhân dùng AI để xếp lịch, phân bổ thời gian và tự chèn nghỉ ngơi. Bắt đầu từ Quảng Ninh.">
   <title>DayTrack — AI dựng lịch trình của bạn</title>
   <link rel="icon" href="DayTrack_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
 
   <header class="topbar">
     <a class="brand" href="#top" aria-label="DayTrack — Trang chủ">
-      <img src="DayTrack_icon.png" alt="" class="brand__icon">
+      <picture class="brand__picture"><source srcset="daytrack-icon.webp" type="image/webp"><img src="DayTrack_icon.png" alt="" class="brand__icon" width="1024" height="1024"></picture>
       <span class="brand__name">Day<span>Track</span></span>
       <span class="brand__live"><i></i> AI ACTIVE</span>
     </a>
@@ -52,7 +52,7 @@
           trong chế độ quá tải.
         </p>
         <div class="actions" id="start">
-          <a class="btn btn--primary" href="#" aria-label="Truy cập phiên bản web của DayTrack">
+          <a class="btn btn--primary" href="https://day-track-v4.vercel.app/" aria-label="Truy cập phiên bản web của DayTrack">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
             Truy cập web
           </a>
@@ -87,7 +87,7 @@
           <span class="reticle__corner reticle__corner--bl"></span>
           <span class="reticle__corner reticle__corner--br"></span>
           <span class="reticle__scan"></span>
-          <img class="robot" src="Robot kawaii vũ trụ lấp lánh.png" alt="">
+          <picture class="robot-frame"><source srcset="robot-hero.webp" type="image/webp"><img class="robot" src="Robot kawaii vũ trụ lấp lánh.png" alt="" width="1229" height="1280" fetchpriority="high"></picture>
         </div>
         <div class="telemetry telemetry--a">FOCUS <b>92%</b></div>
         <div class="telemetry telemetry--b">BREAK IN <b>25:00</b></div>
@@ -108,19 +108,19 @@
           <span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span>
         </div>
         <div class="gantt__track">
-          <div class="bar bar--work" style="--from:0%; --w:33.3%">
+          <div class="bar bar--work" data-time="08:00" style="--from:0%; --w:33.3%">
             <span class="bar__label">HỌC TẬP</span><span class="bar__sub">Toán · Ôn thi</span>
           </div>
-          <div class="bar bar--break" style="--from:33.3%; --w:8.4%">
+          <div class="bar bar--break" data-time="09:20" style="--from:33.3%; --w:8.4%">
             <span class="bar__label">NGHỈ</span><span class="bar__sub">15'</span>
           </div>
-          <div class="bar bar--work" style="--from:41.7%; --w:37.5%">
+          <div class="bar bar--work" data-time="09:40" style="--from:41.7%; --w:37.5%">
             <span class="bar__label">LÀM VIỆC</span><span class="bar__sub">Dự án · Deadline</span>
           </div>
-          <div class="bar bar--break" style="--from:79.2%; --w:8.3%">
+          <div class="bar bar--break" data-time="11:10" style="--from:79.2%; --w:8.3%">
             <span class="bar__label">NGHỈ</span><span class="bar__sub">20'</span>
           </div>
-          <div class="bar bar--work bar--last" style="--from:87.5%; --w:12.5%">
+          <div class="bar bar--work bar--last" data-time="11:30" style="--from:87.5%; --w:12.5%">
             <span class="bar__label">TỔNG KẾT</span>
           </div>
         </div>
@@ -174,14 +174,14 @@
           <div class="manifest__row"><b>02</b><span>SINH VIÊN</span><em>Tín chỉ · Deadline · Dự án</em></div>
           <div class="manifest__row"><b>03</b><span>NGƯỜI ĐI LÀM</span><em>Công việc · Phát triển bản thân</em></div>
         </div>
-        <img class="origin__logo" src="DayTrack_logo_nen_toi.png" alt="Logo DayTrack">
+        <picture class="origin__logo"><source srcset="daytrack-logo.webp" type="image/webp"><img src="DayTrack_logo_nen_toi.png" alt="Logo DayTrack" width="2447" height="760" loading="lazy" decoding="async"></picture>
       </div>
     </section>
 
     <section class="final" aria-labelledby="final-title">
       <div class="final__inner">
         <div class="final__tile">
-          <img src="DayTrack_icon.png" alt="Biểu tượng DayTrack">
+          <picture><source srcset="daytrack-icon.webp" type="image/webp"><img src="DayTrack_icon.png" alt="Biểu tượng DayTrack" width="1024" height="1024" loading="lazy"></picture>
           <span>TẢI APP</span>
         </div>
         <div class="final__copy">
@@ -190,7 +190,7 @@
           <p class="final__sub">Chọn cách bạn muốn bắt đầu với DayTrack.</p>
         </div>
         <div class="actions actions--final">
-          <a class="btn btn--primary" href="#" aria-label="Truy cập phiên bản web của DayTrack">
+          <a class="btn btn--primary" href="https://day-track-v4.vercel.app/" aria-label="Truy cập phiên bản web của DayTrack">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
             Truy cập web
           </a>
@@ -205,7 +205,7 @@
 
   <footer class="footer">
     <a class="brand" href="#top">
-      <img src="DayTrack_icon.png" alt="" class="brand__icon">
+      <picture class="brand__picture"><source srcset="daytrack-icon.webp" type="image/webp"><img src="DayTrack_icon.png" alt="" class="brand__icon" width="1024" height="1024"></picture>
       <span class="brand__name">DayTrack</span>
     </a>
     <p>Mục tiêu rõ ràng. Lịch trình tự dựng.</p>

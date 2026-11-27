@@ -7,20 +7,26 @@
   const palette = ['79, 211, 182', '245, 166, 35', '255, 255, 255'];
   let stars = [];
   let shooting = null;
-  let width, height, dpr;
+  let width, height, dpr, compact;
+  let rafId = null;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
+    compact = width < 768;
+    dpr = Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     createStars();
+    draw();
   }
 
   function createStars() {
-    const count = Math.min(Math.round((width * height) / 13000), 130);
+    const count = Math.min(
+      Math.round((width * height) / (compact ? 26000 : 13000)),
+      compact ? 55 : 130
+    );
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -33,7 +39,7 @@
   }
 
   function spawnShootingStar() {
-    if (reduceMotion || shooting) return;
+    if (reduceMotion || compact || shooting) return;
     shooting = {
       x: Math.random() * width * 0.7 + width * 0.2,
       y: Math.random() * height * 0.35,
@@ -45,29 +51,35 @@
   function draw() {
     ctx.clearRect(0, 0, width, height);
 
-    for (let i = 0; i < stars.length; i++) {
-      const s = stars[i];
-
-      for (let j = i + 1; j < stars.length; j++) {
-        const t = stars[j];
-        const dx = s.x - t.x;
-        const dy = s.y - t.y;
-        const dist = dx * dx + dy * dy;
-        if (dist < 12100) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(79, 211, 182, ${0.05 * (1 - dist / 12100)})`;
-          ctx.lineWidth = 0.6;
-          ctx.moveTo(s.x, s.y);
-          ctx.lineTo(t.x, t.y);
-          ctx.stroke();
+    if (!compact) {
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        for (let j = i + 1; j < stars.length; j++) {
+          const t = stars[j];
+          const dx = s.x - t.x;
+          const dy = s.y - t.y;
+          const dist = dx * dx + dy * dy;
+          if (dist < 12100) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(79, 211, 182, ${0.05 * (1 - dist / 12100)})`;
+            ctx.lineWidth = 0.6;
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(t.x, t.y);
+            ctx.stroke();
+          }
         }
       }
+    }
 
-      const twinkle = 0.3 + (Math.sin(s.phase) + 1) * 0.25;
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const twinkle = (compact ? 0.42 : 0.3) + (Math.sin(s.phase) + 1) * 0.25;
       ctx.beginPath();
       ctx.fillStyle = `rgba(${s.color}, ${twinkle})`;
-      ctx.shadowBlur = 7;
-      ctx.shadowColor = `rgba(${s.color}, 0.7)`;
+      if (!compact) {
+        ctx.shadowBlur = 7;
+        ctx.shadowColor = `rgba(${s.color}, 0.7)`;
+      }
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
@@ -100,12 +112,32 @@
       shooting.life += 1;
       if (shooting.life > 42) shooting = null;
     }
+  }
 
-    requestAnimationFrame(draw);
+  function frame() {
+    draw();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (rafId === null && !document.hidden) rafId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
   }
 
   resize();
   window.addEventListener('resize', resize);
-  if (!reduceMotion) setInterval(spawnShootingStar, 7000);
-  requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop();
+    else start();
+  });
+  if (!reduceMotion) {
+    setInterval(spawnShootingStar, 7000);
+    start();
+  }
 })();
